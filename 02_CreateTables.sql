@@ -2,11 +2,6 @@ USE RECAcademyBank;
 
 
 GO
-USE RECAcademyBank;
-
-
-GO
--- 1. Customers
 CREATE TABLE dbo.Customers (
     CustomerID         INT            IDENTITY (1, 1) NOT NULL PRIMARY KEY,
     FirstName          NVARCHAR (100) NOT NULL,
@@ -21,7 +16,6 @@ CREATE TABLE dbo.Customers (
 
 
 GO
--- 2. Accounts
 CREATE TABLE dbo.Accounts (
     AccountID   INT             IDENTITY (1, 1) NOT NULL PRIMARY KEY,
     Balance     DECIMAL (15, 2) DEFAULT (0) NOT NULL,
@@ -34,7 +28,6 @@ CREATE TABLE dbo.Accounts (
 
 
 GO
--- 3. Dispositions
 CREATE TABLE dbo.Dispositions (
     DispositionID INT           IDENTITY (1, 1) NOT NULL PRIMARY KEY,
     AccountID     INT           NOT NULL,
@@ -48,7 +41,6 @@ CREATE TABLE dbo.Dispositions (
 
 
 GO
--- 4. Transactions
 CREATE TABLE dbo.Transactions (
     TransactionID   INT             IDENTITY (1, 1) NOT NULL PRIMARY KEY,
     AccountID       INT             NOT NULL,
@@ -63,7 +55,6 @@ CREATE TABLE dbo.Transactions (
 
 
 GO
--- 5. Cards
 CREATE TABLE dbo.Cards (
     CardID        INT           IDENTITY (1, 1) NOT NULL PRIMARY KEY,
     DispositionID INT           NOT NULL,

@@ -52,7 +52,7 @@ VALUES                        (1, 1, 'OWNER'),
                               (4, 4, 'OWNER'),
                               (5, 5, 'OWNER'),
                               (6, 6, 'OWNER'),
-                              (7, 7, 'DISPONENT'),
+                              (7, 7, 'OWNER'),
                               (8, 8, 'OWNER'),
                               (9, 9, 'OWNER'),
                               (10, 10, 'OWNER');
@@ -75,7 +75,17 @@ VALUES                        (1, 'DEPOSIT', 5000.00, 'Salary payment'),
                               (8, 'DEPOSIT', 1800.00, 'Monthly income'),
                               (9, 'WITHDRAWAL', 300.00, 'ATM withdrawal'),
                               (10, 'DEPOSIT', 4500.00, 'Salary payment');
-
+    -- Additional 10 transactions
+    (1, 'DEPOSIT', 2500.00, '2026-01-20 09:30:00', 'Additional salary payment'),
+    (1, 'WITHDRAWAL', 500.00, '2026-01-21 14:15:00', 'ATM withdrawal'),
+    (2, 'DEPOSIT', 3000.00, '2026-01-22 10:00:00', 'Additional savings'),
+    (2, 'WITHDRAWAL', 250.00, '2026-01-23 16:20:00', 'Online purchase'),
+    (3, 'DEPOSIT', 1500.00, '2026-01-24 08:45:00', 'Cash deposit'),
+    (3, 'WITHDRAWAL', 400.00, '2026-01-25 12:30:00', 'Grocery shopping'),
+    (4, 'DEPOSIT', 5000.00, '2026-01-26 11:00:00', 'Salary payment'),
+    (4, 'WITHDRAWAL', 800.00, '2026-01-27 17:10:00', 'Rent payment'),
+    (5, 'DEPOSIT', 2000.00, '2026-01-28 09:00:00', 'Monthly deposit'),
+    (5, 'WITHDRAWAL', 350.00, '2026-01-29 13:40:00', 'Card payment');
 
 GO
 INSERT  INTO dbo.Cards (
@@ -95,7 +105,6 @@ VALUES                 (1, 'DEBIT', '2025-01-10', 2030, 1, '123', '9000000000000
                        (6, 'CREDIT', '2025-06-10', 2030, 6, '678', '90000000000000000006'),
                        (7, 'DEBIT', '2025-07-10', 2030, 7, '789', '90000000000000000007'),
                        (8, 'CREDIT', '2025-08-10', 2030, 8, '890', '90000000000000000008'),
-                       (9, 'DEBIT', '2025-09-10', 2030, 9, '901', '90000000000000000009'),
-                       (10, 'CREDIT', '2025-10-10', 2030, 10, '012', '90000000000000000010');
-
+                       (9, 'DEBIT', '2025-09-10', 2030, 9, '901', '90000000000000000009');
+        
 
