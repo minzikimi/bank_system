@@ -37,7 +37,8 @@ VALUES                    (15000.00, 'CHECKING'),
                           (6700.00, 'CHECKING'),
                           (18000.00, 'SAVINGS'),
                           (9500.00, 'CHECKING'),
-                          (50000.00, 'SAVINGS');
+                          (50000.00, 'SAVINGS'),
+                          (5000.00, 'SAVINGS');
 
 
 GO
@@ -55,37 +56,40 @@ VALUES                        (1, 1, 'OWNER'),
                               (7, 7, 'OWNER'),
                               (8, 8, 'OWNER'),
                               (9, 9, 'OWNER'),
-                              (10, 10, 'OWNER');
+                              (10, 10, 'OWNER'),
+                              (11, 1, 'OWNER');
 
 
 GO
 INSERT  INTO dbo.Transactions (
-    AccountID,
+    FromAccountID,
+    ToAccountID,
     TransactionType,
     Amount,
+    TransactionDate,
     Description
 )
-VALUES                        (1, 'DEPOSIT', 5000.00, 'Salary payment'),
-                              (2, 'DEPOSIT', 2500.00, 'Monthly savings'),
-                              (3, 'WITHDRAWAL', 500.00, 'Cash withdrawal'),
-                              (4, 'TRANSFER', 1200.00, 'Money transfer'),
-                              (5, 'DEPOSIT', 3000.00, 'Salary payment'),
-                              (6, 'WITHDRAWAL', 750.00, 'Online shopping'),
-                              (7, 'TRANSFER', 900.00, 'Payment transfer'),
-                              (8, 'DEPOSIT', 1800.00, 'Monthly income'),
-                              (9, 'WITHDRAWAL', 300.00, 'ATM withdrawal'),
-                              (10, 'DEPOSIT', 4500.00, 'Salary payment');
-    -- Additional 10 transactions
-    (1, 'DEPOSIT', 2500.00, '2026-01-20 09:30:00', 'Additional salary payment'),
-    (1, 'WITHDRAWAL', 500.00, '2026-01-21 14:15:00', 'ATM withdrawal'),
-    (2, 'DEPOSIT', 3000.00, '2026-01-22 10:00:00', 'Additional savings'),
-    (2, 'WITHDRAWAL', 250.00, '2026-01-23 16:20:00', 'Online purchase'),
-    (3, 'DEPOSIT', 1500.00, '2026-01-24 08:45:00', 'Cash deposit'),
-    (3, 'WITHDRAWAL', 400.00, '2026-01-25 12:30:00', 'Grocery shopping'),
-    (4, 'DEPOSIT', 5000.00, '2026-01-26 11:00:00', 'Salary payment'),
-    (4, 'WITHDRAWAL', 800.00, '2026-01-27 17:10:00', 'Rent payment'),
-    (5, 'DEPOSIT', 2000.00, '2026-01-28 09:00:00', 'Monthly deposit'),
-    (5, 'WITHDRAWAL', 350.00, '2026-01-29 13:40:00', 'Card payment');
+VALUES                        (NULL, 1, 'DEPOSIT', 1500.00, '2026-11-01 09:15:00', 'Cash deposit'),
+                              (NULL, 2, 'DEPOSIT', 2500.00, '2026-11-02 10:30:00', 'Salary deposit'),
+                              (3, NULL, 'WITHDRAWAL', 500.00, '2026-11-03 11:20:00', 'ATM withdrawal'),
+                              (4, NULL, 'WITHDRAWAL', 300.00, '2026-11-04 12:10:00', 'Cash withdrawal'),
+                              (1, 2, 'TRANSFER', 1000.00, '2026-11-05 13:00:00', 'Account transfer'),
+                              (NULL, 5, 'DEPOSIT', 3500.00, '2026-11-06 09:45:00', 'Cash deposit'),
+                              (6, NULL, 'WITHDRAWAL', 750.00, '2026-11-07 14:15:00', 'ATM withdrawal'),
+                              (7, 8, 'TRANSFER', 1200.00, '2026-11-08 15:30:00', 'Account transfer'),
+                              (NULL, 9, 'DEPOSIT', 2000.00, '2026-11-09 10:00:00', 'Cash deposit'),
+                              (10, NULL, 'WITHDRAWAL', 450.00, '2026-11-10 11:30:00', 'Cash withdrawal'),
+                              (2, 3, 'TRANSFER', 800.00, '2026-11-11 12:45:00', 'Account transfer'),
+                              (NULL, 4, 'DEPOSIT', 4200.00, '2026-11-12 09:20:00', 'Salary deposit'),
+                              (5, NULL, 'WITHDRAWAL', 600.00, '2026-11-13 13:10:00', 'ATM withdrawal'),
+                              (6, 7, 'TRANSFER', 1500.00, '2026-11-14 14:00:00', 'Account transfer'),
+                              (NULL, 8, 'DEPOSIT', 1800.00, '2026-11-15 10:40:00', 'Cash deposit'),
+                              (9, NULL, 'WITHDRAWAL', 350.00, '2026-11-16 11:15:00', 'Cash withdrawal'),
+                              (10, 1, 'TRANSFER', 2200.00, '2026-11-17 12:30:00', 'Account transfer'),
+                              (NULL, 3, 'DEPOSIT', 2700.00, '2026-11-18 09:50:00', 'Cash deposit'),
+                              (4, NULL, 'WITHDRAWAL', 900.00, '2026-11-19 15:20:00', 'ATM withdrawal'),
+                              (8, 5, 'TRANSFER', 1100.00, '2026-11-20 16:00:00', 'Account transfer');
+
 
 GO
 INSERT  INTO dbo.Cards (
@@ -106,5 +110,3 @@ VALUES                 (1, 'DEBIT', '2025-01-10', 2030, 1, '123', '9000000000000
                        (7, 'DEBIT', '2025-07-10', 2030, 7, '789', '90000000000000000007'),
                        (8, 'CREDIT', '2025-08-10', 2030, 8, '890', '90000000000000000008'),
                        (9, 'DEBIT', '2025-09-10', 2030, 9, '901', '90000000000000000009');
-        
-

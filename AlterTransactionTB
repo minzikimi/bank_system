@@ -1,0 +1,49 @@
+USE RECAcademyBank;
+
+
+GO
+-- GO
+-- ALTER TABLE dbo.Transactions DROP CONSTRAINT FK_Transactions_Accounts;
+-- GO
+-- ALTER TABLE dbo.Transactions DROP COLUMN AccountID;
+-- GOß
+-- ALTER TABLE dbo.Transactions
+--     ADD FromAccountID INT NULL,
+--         ToAccountID   INT NULL;
+-- GO
+-- ALTER TABLE dbo.Transactions
+--     ADD CONSTRAINT FK_Transactions_FromAccount FOREIGN KEY (FromAccountID) REFERENCES dbo.Accounts (AccountID),
+--         CONSTRAINT FK_Transactions_ToAccount FOREIGN KEY (ToAccountID) REFERENCES dbo.Accounts (AccountID);
+-- SELECT COLUMN_NAME
+-- FROM INFORMATION_SCHEMA.COLUMNS
+-- WHERE TABLE_NAME = 'Transactions'
+-- ORDER BY ORDINAL_POSITION;
+-- GO
+INSERT  INTO dbo.Transactions (
+    FromAccountID,
+    ToAccountID,
+    TransactionType,
+    Amount,
+    TransactionDate,
+    Description
+)
+VALUES                        (NULL, 1, 'DEPOSIT', 1500.00, '2026-11-01 09:15:00', 'Cash deposit'),
+                              (NULL, 2, 'DEPOSIT', 2500.00, '2026-11-02 10:30:00', 'Salary deposit'),
+                              (3, NULL, 'WITHDRAWAL', 500.00, '2026-11-03 11:20:00', 'ATM withdrawal'),
+                              (4, NULL, 'WITHDRAWAL', 300.00, '2026-11-04 12:10:00', 'Cash withdrawal'),
+                              (1, 2, 'TRANSFER', 1000.00, '2026-11-05 13:00:00', 'Account transfer'),
+                              (NULL, 5, 'DEPOSIT', 3500.00, '2026-11-06 09:45:00', 'Cash deposit'),
+                              (6, NULL, 'WITHDRAWAL', 750.00, '2026-11-07 14:15:00', 'ATM withdrawal'),
+                              (7, 8, 'TRANSFER', 1200.00, '2026-11-08 15:30:00', 'Account transfer'),
+                              (NULL, 9, 'DEPOSIT', 2000.00, '2026-11-09 10:00:00', 'Cash deposit'),
+                              (10, NULL, 'WITHDRAWAL', 450.00, '2026-11-10 11:30:00', 'Cash withdrawal'),
+                              (2, 3, 'TRANSFER', 800.00, '2026-11-11 12:45:00', 'Account transfer'),
+                              (NULL, 4, 'DEPOSIT', 4200.00, '2026-11-12 09:20:00', 'Salary deposit'),
+                              (5, NULL, 'WITHDRAWAL', 600.00, '2026-11-13 13:10:00', 'ATM withdrawal'),
+                              (6, 7, 'TRANSFER', 1500.00, '2026-11-14 14:00:00', 'Account transfer'),
+                              (NULL, 8, 'DEPOSIT', 1800.00, '2026-11-15 10:40:00', 'Cash deposit'),
+                              (9, NULL, 'WITHDRAWAL', 350.00, '2026-11-16 11:15:00', 'Cash withdrawal'),
+                              (10, 1, 'TRANSFER', 2200.00, '2026-11-17 12:30:00', 'Account transfer'),
+                              (NULL, 3, 'DEPOSIT', 2700.00, '2026-11-18 09:50:00', 'Cash deposit'),
+                              (4, NULL, 'WITHDRAWAL', 900.00, '2026-11-19 15:20:00', 'ATM withdrawal'),
+                              (8, 5, 'TRANSFER', 1100.00, '2026-11-20 16:00:00', 'Account transfer');

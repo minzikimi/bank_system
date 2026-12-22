@@ -43,14 +43,26 @@ CREATE TABLE dbo.Dispositions (
 GO
 CREATE TABLE dbo.Transactions (
     TransactionID   INT             IDENTITY (1, 1) NOT NULL PRIMARY KEY,
-    AccountID       INT             NOT NULL,
+    FromAccountID   INT             NULL,
+    ToAccountID     INT             NULL,
     TransactionType NVARCHAR (20)   NOT NULL,
     Amount          DECIMAL (15, 2) NOT NULL,
     TransactionDate DATETIME2       DEFAULT (SYSDATETIME()) NOT NULL,
     Description     NVARCHAR (100)  NULL,
     CONSTRAINT CK_Transactions_Type CHECK (TransactionType IN ('DEPOSIT', 'WITHDRAWAL', 'TRANSFER')),
     CONSTRAINT CK_Transactions_Amount CHECK (Amount > 0),
-    CONSTRAINT FK_Transactions_Accounts FOREIGN KEY (AccountID) REFERENCES dbo.Accounts (AccountID)
+    CONSTRAINT CK_Transactions_Accounts CHECK ((TransactionType = 'DEPOSIT'
+                                                AND FromAccountID IS NULL
+                                                AND ToAccountID IS NOT NULL)
+                                               OR (TransactionType = 'WITHDRAWAL'
+                                                   AND FromAccountID IS NOT NULL
+                                                   AND ToAccountID IS NULL)
+                                               OR (TransactionType = 'TRANSFER'
+                                                   AND FromAccountID IS NOT NULL
+                                                   AND ToAccountID IS NOT NULL
+                                                   AND FromAccountID <> ToAccountID)),
+    CONSTRAINT FK_Transactions_FromAccount FOREIGN KEY (FromAccountID) REFERENCES dbo.Accounts (AccountID),
+    CONSTRAINT FK_Transactions_ToAccount FOREIGN KEY (ToAccountID) REFERENCES dbo.Accounts (AccountID)
 );
 
 
